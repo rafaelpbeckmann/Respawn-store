@@ -4,6 +4,12 @@ RESPAWN STORE - LOJA VIRTUAL DE ELETRÔNICOS
 Loja virtual feita em PHP puro + MySQL, para rodar no XAMPP (Windows).
 
 
+AUTOR
+-----
+Rafael Beckmann
+Aluno do 2º semestre de Ciência da Computação - UNAMA
+
+
 REQUISITOS
 ----------
 - XAMPP com Apache e MySQL (o PHP e o phpMyAdmin já vêm com ele).
