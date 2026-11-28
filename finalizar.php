@@ -30,15 +30,18 @@ $PRECO_MESMO_ESTADO = 15.00;
 function calcularFrete($uf, $subtotal) {
     global $UF_LOJA, $FRETE_GRATIS_ACIMA, $regioes, $precoPorRegiao, $PRECO_MESMO_ESTADO;
 
-    if ($subtotal >= $FRETE_GRATIS_ACIMA) return 0.00;
-    if ($uf === $UF_LOJA)                 return $PRECO_MESMO_ESTADO;
-
+    $frete = null;
     foreach ($regioes as $regiao => $estados) {
         if (in_array($uf, $estados, true)) {
-            return $precoPorRegiao[$regiao];
+            $frete = $precoPorRegiao[$regiao];
         }
     }
-    return null;
+    if ($frete === null) return null;
+
+    if ($uf === $UF_LOJA)                 $frete = $PRECO_MESMO_ESTADO;
+    if ($subtotal >= $FRETE_GRATIS_ACIMA) $frete = 0.00;
+
+    return $frete;
 }
 
 $tabelaFrete = [];
