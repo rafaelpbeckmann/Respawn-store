@@ -13,63 +13,56 @@ $produtos = $pdo->query(
      ORDER BY p.nome'
 )->fetchAll();
 ?>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loja</title>
-</head>
-<body>
-    <header>
-        <h1>Loja</h1>
-        <nav>
-            <?php if ($cliente): ?>
-                Olá, <?= htmlspecialchars($cliente['nome']) ?>!
-                <?php if ($cliente['is_admin'] === 1): ?>
-                    | <a href="admin/produtos.php">Admin</a>
-                <?php endif; ?>
-                | <a href="logout.php">Sair</a>
-            <?php else: ?>
-                <a href="login.php">Entrar</a> | <a href="cadastro.php">Cadastrar</a>
-            <?php endif; ?>
-        </nav>
-    </header>
-
-    <main>
-        <h2>Produtos</h2>
+<?php
+$titulo = 'Produtos';
+require 'includes/header.php';
+?>
+        <section class="cabecalho-pagina">
+            <h1>Produtos</h1>
+            <p class="subtitulo">Smartphones, notebooks, games e acessórios para o seu setup.</p>
+        </section>
 
         <?php if (empty($produtos)): ?>
-            <p>Nenhum produto cadastrado ainda.</p>
+            <div class="caixa vazio">
+                <p>Nenhum produto cadastrado ainda.</p>
+            </div>
         <?php endif; ?>
 
-        <?php foreach ($produtos as $p): ?>
-            <article style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
-                <?php if ($p['imagem']): ?>
-                    <img src="<?= htmlspecialchars($p['imagem']) ?>" width="150" alt="<?= htmlspecialchars($p['nome']) ?>">
-                <?php endif; ?>
+        <div class="vitrine">
+            <?php foreach ($produtos as $p): ?>
+                <article class="card">
+                    <div class="card-imagem">
+                        <?php if ($p['imagem']): ?>
+                            <img src="<?= htmlspecialchars($p['imagem']) ?>" alt="<?= htmlspecialchars($p['nome']) ?>">
+                        <?php else: ?>
+                            <div class="sem-imagem">
+                                <span class="sem-imagem-icone" aria-hidden="true"></span>
+                                <span>sem imagem</span>
+                            </div>
+                        <?php endif; ?>
+                    </div>
 
-                <h3><?= htmlspecialchars($p['nome']) ?></h3>
-                <p><small><?= htmlspecialchars($p['categoria']) ?></small></p>
+                    <div class="card-corpo">
+                        <span class="categoria"><?= htmlspecialchars($p['categoria']) ?></span>
+                        <h3><?= htmlspecialchars($p['nome']) ?></h3>
 
-                <?php if ($p['descricao']): ?>
-                    <p><?= htmlspecialchars($p['descricao']) ?></p>
-                <?php endif; ?>
+                        <?php if ($p['descricao']): ?>
+                            <p class="descricao"><?= htmlspecialchars($p['descricao']) ?></p>
+                        <?php endif; ?>
 
-                <p><strong>R$ <?= number_format($p['preco'], 2, ',', '.') ?></strong></p>
+                        <p class="preco">R$ <?= number_format($p['preco'], 2, ',', '.') ?></p>
 
-                <?php if ($p['estoque'] > 0): ?>
-                    <!-- O carrinho.php será criado no próximo passo -->
-                    <form method="post" action="carrinho.php">
-                        <input type="hidden" name="acao" value="adicionar">
-                        <input type="hidden" name="produto_id" value="<?= $p['id'] ?>">
-                        <button type="submit">Adicionar ao carrinho</button>
-                    </form>
-                <?php else: ?>
-                    <p style="color: gray;">Esgotado</p>
-                <?php endif; ?>
-            </article>
-        <?php endforeach; ?>
-    </main>
-</body>
-</html>
+                        <?php if ($p['estoque'] > 0): ?>
+                            <form method="post" action="carrinho.php">
+                                <input type="hidden" name="acao" value="adicionar">
+                                <input type="hidden" name="produto_id" value="<?= $p['id'] ?>">
+                                <button type="submit" class="botao-bloco">Adicionar ao carrinho</button>
+                            </form>
+                        <?php else: ?>
+                            <p class="esgotado">Esgotado</p>
+                        <?php endif; ?>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+<?php require 'includes/footer.php'; ?>

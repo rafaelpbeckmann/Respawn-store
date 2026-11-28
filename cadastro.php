@@ -107,77 +107,130 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro</title>
-</head>
-<body>
-    <h1>Cadastro</h1>
+<?php
+$titulo = 'Cadastro';
+require 'includes/header.php';
+?>
+        <section class="caixa caixa-media">
+            <h1>Cadastro</h1>
 
-    <?php if ($sucesso): ?>
-        <p style="color: green;">Cadastro realizado com sucesso!</p>
-    <?php endif; ?>
+            <?php if ($sucesso): ?>
+                <div class="alerta alerta-sucesso">
+                    <p>Cadastro realizado com sucesso! <a href="login.php">Entrar agora</a></p>
+                </div>
+            <?php endif; ?>
 
-    <?php if (!empty($erros)): ?>
-        <ul style="color: red;">
-            <?php foreach ($erros as $erro): ?>
-                <li><?= htmlspecialchars($erro) ?></li>
-            <?php endforeach; ?>
-        </ul>
-    <?php endif; ?>
+            <?php if (!empty($erros)): ?>
+                <div class="alerta alerta-erro">
+                    <ul>
+                        <?php foreach ($erros as $erro): ?>
+                            <li><?= htmlspecialchars($erro) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
 
-    <form method="post">
-        <fieldset>
-            <legend>Dados pessoais</legend>
-            <input type="text" name="nome" placeholder="preencha o seu nome" maxlength="100"
-                   value="<?= htmlspecialchars($nome) ?>" required>
-            <input type="text" name="cpf" placeholder="CPF (somente números)" inputmode="numeric"
-                   pattern="[0-9]{11}" maxlength="11" title="Digite os 11 números do CPF, sem pontos ou traço"
-                   value="<?= htmlspecialchars($cpf) ?>" required>
-        </fieldset>
+            <form method="post" class="formulario">
+                <fieldset>
+                    <legend>Dados pessoais</legend>
+                    <div class="grade-campos">
+                        <div class="campo">
+                            <label for="nome">Nome completo</label>
+                            <input type="text" id="nome" name="nome" placeholder="preencha o seu nome" maxlength="100"
+                                   value="<?= htmlspecialchars($nome) ?>" required>
+                        </div>
+                        <div class="campo">
+                            <label for="cpf">CPF</label>
+                            <input type="text" id="cpf" name="cpf" placeholder="CPF (somente números)" inputmode="numeric"
+                                   pattern="[0-9]{11}" maxlength="11" title="Digite os 11 números do CPF, sem pontos ou traço"
+                                   value="<?= htmlspecialchars($cpf) ?>" required>
+                        </div>
+                    </div>
+                </fieldset>
 
-        <fieldset>
-            <legend>Contato</legend>
-            <input type="email" name="email" placeholder="preencha seu email" maxlength="150"
-                   value="<?= htmlspecialchars($email) ?>" required>
-            <input type="tel" name="telefone" placeholder="Número de telefone" maxlength="20"
-                   value="<?= htmlspecialchars($telefone) ?>" required>
-        </fieldset>
+                <fieldset>
+                    <legend>Contato</legend>
+                    <div class="grade-campos">
+                        <div class="campo">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" placeholder="preencha seu email" maxlength="150"
+                                   value="<?= htmlspecialchars($email) ?>" required>
+                        </div>
+                        <div class="campo">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="Número de telefone" maxlength="20"
+                                   value="<?= htmlspecialchars($telefone) ?>" required>
+                        </div>
+                    </div>
+                </fieldset>
 
-        <fieldset>
-            <legend>Acesso</legend>
-            <input type="password" name="senha" placeholder="crie uma senha" minlength="8"
-                   autocomplete="new-password" required>
-            <input type="password" name="confirmar_senha" placeholder="repita a senha" minlength="8"
-                   autocomplete="new-password" required>
-        </fieldset>
+                <fieldset>
+                    <legend>Acesso</legend>
+                    <div class="grade-campos">
+                        <div class="campo">
+                            <label for="senha">Senha <span class="opcional">(mínimo 8 caracteres)</span></label>
+                            <input type="password" id="senha" name="senha" placeholder="crie uma senha" minlength="8"
+                                   autocomplete="new-password" required>
+                        </div>
+                        <div class="campo">
+                            <label for="confirmar_senha">Confirmar senha</label>
+                            <input type="password" id="confirmar_senha" name="confirmar_senha" placeholder="repita a senha" minlength="8"
+                                   autocomplete="new-password" required>
+                        </div>
+                    </div>
+                </fieldset>
 
-        <fieldset>
-            <legend>Endereço</legend>
-            <input type="text" name="cep" placeholder="preencha seu CEP" maxlength="9"
-                   value="<?= htmlspecialchars($cep) ?>" required>
-            <input type="text" name="logradouro" placeholder="rua, avenida, travessa..." maxlength="150"
-                   value="<?= htmlspecialchars($logradouro) ?>" required>
-            <input type="text" name="numero" placeholder="número" maxlength="10"
-                   value="<?= htmlspecialchars($numero) ?>" required>
-            <input type="text" name="complemento" placeholder="complemento (opcional)" maxlength="60"
-                   value="<?= htmlspecialchars($complemento) ?>">
-            <input type="text" name="bairro" placeholder="bairro" maxlength="80"
-                   value="<?= htmlspecialchars($bairro) ?>" required>
-            <input type="text" name="cidade" placeholder="cidade" maxlength="80"
-                   value="<?= htmlspecialchars($cidade) ?>" required>
-            <select name="uf" required>
-                <option value="">estado (UF)</option>
-                <?php foreach ($estados as $sigla): ?>
-                    <option value="<?= $sigla ?>" <?= $uf === $sigla ? 'selected' : '' ?>><?= $sigla ?></option>
-                <?php endforeach; ?>
-            </select>
-        </fieldset>
+                <fieldset>
+                    <legend>Endereço</legend>
+                    <div class="grade-campos">
+                        <div class="campo">
+                            <label for="cep">CEP</label>
+                            <input type="text" id="cep" name="cep" placeholder="preencha seu CEP" maxlength="9"
+                                   value="<?= htmlspecialchars($cep) ?>" required>
+                            <span id="cep-status"></span>
+                        </div>
+                        <div class="campo">
+                            <label for="uf">Estado (UF)</label>
+                            <select id="uf" name="uf" required>
+                                <option value="">estado (UF)</option>
+                                <?php foreach ($estados as $sigla): ?>
+                                    <option value="<?= $sigla ?>" <?= $uf === $sigla ? 'selected' : '' ?>><?= $sigla ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="campo campo-largo">
+                            <label for="logradouro">Logradouro</label>
+                            <input type="text" id="logradouro" name="logradouro" placeholder="rua, avenida, travessa..." maxlength="150"
+                                   value="<?= htmlspecialchars($logradouro) ?>" required>
+                        </div>
+                        <div class="campo">
+                            <label for="numero">Número</label>
+                            <input type="text" id="numero" name="numero" placeholder="número" maxlength="10"
+                                   value="<?= htmlspecialchars($numero) ?>" required>
+                        </div>
+                        <div class="campo">
+                            <label for="complemento">Complemento <span class="opcional">(opcional)</span></label>
+                            <input type="text" id="complemento" name="complemento" placeholder="complemento (opcional)" maxlength="60"
+                                   value="<?= htmlspecialchars($complemento) ?>">
+                        </div>
+                        <div class="campo">
+                            <label for="bairro">Bairro</label>
+                            <input type="text" id="bairro" name="bairro" placeholder="bairro" maxlength="80"
+                                   value="<?= htmlspecialchars($bairro) ?>" required>
+                        </div>
+                        <div class="campo">
+                            <label for="cidade">Cidade</label>
+                            <input type="text" id="cidade" name="cidade" placeholder="cidade" maxlength="80"
+                                   value="<?= htmlspecialchars($cidade) ?>" required>
+                        </div>
+                    </div>
+                </fieldset>
 
-        <button type="submit">cadastrar</button>
-    </form>
-</body>
-</html>
+                <button type="submit" class="botao-bloco">cadastrar</button>
+            </form>
+
+            <p class="texto-centro texto-suave">Já tem conta? <a href="login.php">Entrar</a></p>
+        </section>
+
+        <script src="js/cep.js"></script>
+<?php require 'includes/footer.php'; ?>

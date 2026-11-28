@@ -178,91 +178,117 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $freteInicial = calcularFrete($endereco['uf'], $subtotal);
 ?>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finalizar compra</title>
-</head>
-<body>
-    <p><a href="carrinho.php">← Voltar ao carrinho</a></p>
-    <h1>Finalizar compra</h1>
+<?php
+$titulo = 'Finalizar compra';
+require 'includes/header.php';
+?>
+        <a class="voltar" href="carrinho.php">← Voltar ao carrinho</a>
+        <h1>Finalizar compra</h1>
 
-    <?php if ($compraFeita): ?>
+        <?php if ($compraFeita): ?>
 
-        <p style="color: green;"><strong>Compra realizada com sucesso!</strong></p>
-        <p>Número do pedido: <strong>#<?= $compraFeita ?></strong></p>
-        <p><a href="index.php">Voltar para a loja</a></p>
+            <div class="caixa caixa-estreita pedido-ok">
+                <div class="alerta alerta-sucesso"><p><strong>Compra realizada com sucesso!</strong></p></div>
+                <p class="texto-suave">Número do pedido</p>
+                <p class="pedido-numero">#<?= $compraFeita ?></p>
+                <a class="botao" href="index.php">Voltar para a loja</a>
+            </div>
 
-    <?php elseif (empty($itens)): ?>
+        <?php elseif (empty($itens)): ?>
 
-        <p>Seu carrinho está vazio. <a href="index.php">Ver produtos</a></p>
+            <div class="caixa vazio">
+                <p>Seu carrinho está vazio.</p>
+                <a class="botao" href="index.php">Ver produtos</a>
+            </div>
 
-    <?php else: ?>
+        <?php else: ?>
 
-        <?php if (!empty($erros)): ?>
-            <ul style="color: red;">
-                <?php foreach ($erros as $erro): ?>
-                    <li><?= htmlspecialchars($erro) ?></li>
-                <?php endforeach; ?>
-            </ul>
-        <?php endif; ?>
+            <?php if (!empty($erros)): ?>
+                <div class="alerta alerta-erro">
+                    <ul>
+                        <?php foreach ($erros as $erro): ?>
+                            <li><?= htmlspecialchars($erro) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
 
-        <h2>Resumo</h2>
-        <table border="1" cellpadding="6">
-            <tr><th>Produto</th><th>Qtd</th><th>Total</th></tr>
-            <?php foreach ($itens as $item): ?>
-                <tr>
-                    <td><?= htmlspecialchars($item['nome']) ?></td>
-                    <td><?= $item['quantidade'] ?></td>
-                    <td><?= reais($item['total_item']) ?></td>
-                </tr>
-            <?php endforeach; ?>
-        </table>
-
-        <form method="post">
-            <fieldset>
-                <legend>Endereço de entrega</legend>
-
-                <input type="text" id="cep" name="cep" placeholder="CEP" maxlength="9"
-                       value="<?= htmlspecialchars($endereco['cep']) ?>" required>
-                <span id="cep-status"></span>
-
-                <input type="text" id="logradouro" name="logradouro" placeholder="rua, avenida..." maxlength="150"
-                       value="<?= htmlspecialchars($endereco['logradouro']) ?>" required>
-                <input type="text" id="numero" name="numero" placeholder="número" maxlength="10"
-                       value="<?= htmlspecialchars($endereco['numero']) ?>" required>
-                <input type="text" id="complemento" name="complemento" placeholder="complemento (opcional)" maxlength="60"
-                       value="<?= htmlspecialchars($endereco['complemento']) ?>">
-                <input type="text" id="bairro" name="bairro" placeholder="bairro" maxlength="80"
-                       value="<?= htmlspecialchars($endereco['bairro']) ?>" required>
-                <input type="text" id="cidade" name="cidade" placeholder="cidade" maxlength="80"
-                       value="<?= htmlspecialchars($endereco['cidade']) ?>" required>
-
-                <select id="uf" name="uf" required>
-                    <option value="">estado (UF)</option>
-                    <?php foreach (array_keys($tabelaFrete) as $sigla): ?>
-                        <option value="<?= $sigla ?>" <?= $endereco['uf'] === $sigla ? 'selected' : '' ?>><?= $sigla ?></option>
+            <h2>Resumo</h2>
+            <div class="tabela-wrap">
+                <table class="tabela">
+                    <tr><th>Produto</th><th class="num">Qtd</th><th class="num">Total</th></tr>
+                    <?php foreach ($itens as $item): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($item['nome']) ?></td>
+                            <td class="num"><?= $item['quantidade'] ?></td>
+                            <td class="num"><?= reais($item['total_item']) ?></td>
+                        </tr>
                     <?php endforeach; ?>
-                </select>
-            </fieldset>
+                </table>
+            </div>
 
-            <p>Subtotal: <strong><?= reais($subtotal) ?></strong></p>
-            <p>Frete: <strong id="valor-frete"><?= $freteInicial === null ? 'informe o CEP' : reais($freteInicial) ?></strong></p>
-            <p>Total: <strong id="valor-total"><?= reais($subtotal + ($freteInicial ?? 0)) ?></strong></p>
-            <p><small>Frete grátis em compras acima de <?= reais($FRETE_GRATIS_ACIMA) ?>.</small></p>
+            <form method="post" class="formulario caixa">
+                <fieldset>
+                    <legend>Endereço de entrega</legend>
+                    <div class="grade-campos">
+                        <div class="campo">
+                            <label for="cep">CEP</label>
+                            <input type="text" id="cep" name="cep" placeholder="CEP" maxlength="9"
+                                   value="<?= htmlspecialchars($endereco['cep']) ?>" required>
+                            <span id="cep-status"></span>
+                        </div>
+                        <div class="campo">
+                            <label for="uf">Estado (UF)</label>
+                            <select id="uf" name="uf" required>
+                                <option value="">estado (UF)</option>
+                                <?php foreach (array_keys($tabelaFrete) as $sigla): ?>
+                                    <option value="<?= $sigla ?>" <?= $endereco['uf'] === $sigla ? 'selected' : '' ?>><?= $sigla ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="campo campo-largo">
+                            <label for="logradouro">Logradouro</label>
+                            <input type="text" id="logradouro" name="logradouro" placeholder="rua, avenida..." maxlength="150"
+                                   value="<?= htmlspecialchars($endereco['logradouro']) ?>" required>
+                        </div>
+                        <div class="campo">
+                            <label for="numero">Número</label>
+                            <input type="text" id="numero" name="numero" placeholder="número" maxlength="10"
+                                   value="<?= htmlspecialchars($endereco['numero']) ?>" required>
+                        </div>
+                        <div class="campo">
+                            <label for="complemento">Complemento <span class="opcional">(opcional)</span></label>
+                            <input type="text" id="complemento" name="complemento" placeholder="complemento (opcional)" maxlength="60"
+                                   value="<?= htmlspecialchars($endereco['complemento']) ?>">
+                        </div>
+                        <div class="campo">
+                            <label for="bairro">Bairro</label>
+                            <input type="text" id="bairro" name="bairro" placeholder="bairro" maxlength="80"
+                                   value="<?= htmlspecialchars($endereco['bairro']) ?>" required>
+                        </div>
+                        <div class="campo">
+                            <label for="cidade">Cidade</label>
+                            <input type="text" id="cidade" name="cidade" placeholder="cidade" maxlength="80"
+                                   value="<?= htmlspecialchars($endereco['cidade']) ?>" required>
+                        </div>
+                    </div>
+                </fieldset>
 
-            <button type="submit">confirmar compra</button>
-        </form>
+                <div class="resumo">
+                    <p class="linha-total"><span>Subtotal</span> <strong><?= reais($subtotal) ?></strong></p>
+                    <p class="linha-total"><span>Frete</span> <strong id="valor-frete"><?= $freteInicial === null ? 'informe o CEP' : reais($freteInicial) ?></strong></p>
+                    <p class="linha-total total"><span>Total</span> <strong id="valor-total"><?= reais($subtotal + ($freteInicial ?? 0)) ?></strong></p>
+                    <p class="observacao">Frete grátis em compras acima de <?= reais($FRETE_GRATIS_ACIMA) ?>.</p>
+                    <button type="submit" class="botao-bloco botao-destaque">confirmar compra</button>
+                </div>
+            </form>
 
-        <script>
-            const TABELA_FRETE = <?= json_encode($tabelaFrete) ?>;
-            const SUBTOTAL = <?= json_encode((float) $subtotal) ?>;
-            const FRETE_GRATIS_ACIMA = <?= json_encode($FRETE_GRATIS_ACIMA) ?>;
-        </script>
-        <script src="js/cep.js"></script>
+            <script>
+                const TABELA_FRETE = <?= json_encode($tabelaFrete) ?>;
+                const SUBTOTAL = <?= json_encode((float) $subtotal) ?>;
+                const FRETE_GRATIS_ACIMA = <?= json_encode($FRETE_GRATIS_ACIMA) ?>;
+            </script>
+            <script src="js/cep.js"></script>
 
-    <?php endif; ?>
-</body>
-</html>
+        <?php endif; ?>
+<?php require 'includes/footer.php'; ?>

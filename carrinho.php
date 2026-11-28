@@ -75,67 +75,71 @@ function reais($valor) {
     return 'R$ ' . number_format($valor, 2, ',', '.');
 }
 ?>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carrinho</title>
-</head>
-<body>
-    <p><a href="index.php">← Continuar comprando</a></p>
-    <h1>Carrinho</h1>
+<?php
+$titulo = 'Carrinho';
+require 'includes/header.php';
+?>
+        <a class="voltar" href="index.php">← Continuar comprando</a>
+        <h1>Carrinho</h1>
 
-    <?php if (empty($itens)): ?>
-        <p>Seu carrinho está vazio.</p>
-    <?php else: ?>
-        <table border="1" cellpadding="6">
-            <tr>
-                <th>Produto</th><th>Preço</th><th>Quantidade</th><th>Total</th><th></th>
-            </tr>
+        <?php if (empty($itens)): ?>
+            <div class="caixa vazio">
+                <p>Seu carrinho está vazio.</p>
+                <a class="botao" href="index.php">Ver produtos</a>
+            </div>
+        <?php else: ?>
+            <div class="tabela-wrap">
+                <table class="tabela">
+                    <tr>
+                        <th>Produto</th><th class="num">Preço</th><th>Quantidade</th><th class="num">Total</th><th></th>
+                    </tr>
 
-            <?php foreach ($itens as $item): ?>
-                <tr>
-                    <td>
-                        <?php if ($item['imagem']): ?>
-                            <img src="<?= htmlspecialchars($item['imagem']) ?>" width="50" alt="">
-                        <?php endif; ?>
-                        <?= htmlspecialchars($item['nome']) ?>
-                    </td>
-                    <td><?= reais($item['preco']) ?></td>
-                    <td>
-                        
-                        <form method="post">
-                            <input type="hidden" name="acao" value="atualizar">
-                            <input type="hidden" name="produto_id" value="<?= $item['id'] ?>">
-                            <input type="number" name="quantidade" value="<?= $item['quantidade'] ?>"
-                                   min="1" max="<?= $item['estoque'] ?>" style="width: 60px;">
-                            <button type="submit">atualizar</button>
-                        </form>
-                    </td>
-                    <td><?= reais($item['total_item']) ?></td>
-                    <td>
-                        
-                        <form method="post">
-                            <input type="hidden" name="acao" value="remover">
-                            <input type="hidden" name="produto_id" value="<?= $item['id'] ?>">
-                            <button type="submit">remover</button>
-                        </form>
-                    </td>
-                </tr>
-            <?php endforeach; ?>
-        </table>
+                    <?php foreach ($itens as $item): ?>
+                        <tr>
+                            <td>
+                                <div class="produto-celula">
+                                    <?php if ($item['imagem']): ?>
+                                        <img class="miniatura" src="<?= htmlspecialchars($item['imagem']) ?>" alt="">
+                                    <?php else: ?>
+                                        <div class="sem-imagem mini"><span class="sem-imagem-icone" aria-hidden="true"></span></div>
+                                    <?php endif; ?>
+                                    <?= htmlspecialchars($item['nome']) ?>
+                                </div>
+                            </td>
+                            <td class="num"><?= reais($item['preco']) ?></td>
+                            <td>
+                                <form method="post" class="form-quantidade">
+                                    <input type="hidden" name="acao" value="atualizar">
+                                    <input type="hidden" name="produto_id" value="<?= $item['id'] ?>">
+                                    <input type="number" name="quantidade" value="<?= $item['quantidade'] ?>"
+                                           min="1" max="<?= $item['estoque'] ?>" aria-label="Quantidade">
+                                    <button type="submit" class="botao-secundario">atualizar</button>
+                                </form>
+                            </td>
+                            <td class="num"><strong><?= reais($item['total_item']) ?></strong></td>
+                            <td>
+                                <form method="post">
+                                    <input type="hidden" name="acao" value="remover">
+                                    <input type="hidden" name="produto_id" value="<?= $item['id'] ?>">
+                                    <button type="submit" class="botao-perigo">remover</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </table>
+            </div>
 
-        <p><strong>Subtotal: <?= reais($subtotal) ?></strong></p>
-        <p><small>O frete é calculado na próxima etapa, pelo CEP.</small></p>
+            <div class="caixa resumo">
+                <p class="linha-total total"><span>Subtotal</span> <strong><?= reais($subtotal) ?></strong></p>
+                <p class="observacao">O frete é calculado na próxima etapa, pelo CEP.</p>
 
-        <form method="post">
-            <input type="hidden" name="acao" value="limpar">
-            <button type="submit">esvaziar carrinho</button>
-        </form>
-
-    
-        <p><a href="finalizar.php">Finalizar compra →</a></p>
-    <?php endif; ?>
-</body>
-</html>
+                <div class="acoes">
+                    <form method="post">
+                        <input type="hidden" name="acao" value="limpar">
+                        <button type="submit" class="botao-secundario">esvaziar carrinho</button>
+                    </form>
+                    <a class="botao botao-destaque" href="finalizar.php">Finalizar compra →</a>
+                </div>
+            </div>
+        <?php endif; ?>
+<?php require 'includes/footer.php'; ?>

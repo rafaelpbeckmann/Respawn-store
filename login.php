@@ -39,28 +39,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $erro = 'E-mail ou senha incorretos.';
 }
 ?>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entrar</title>
-</head>
-<body>
-    <h1>Entrar</h1>
+<?php
+$titulo = 'Entrar';
+require 'includes/header.php';
+?>
+        <section class="caixa caixa-estreita">
+            <h1>Entrar</h1>
 
-    <?php if ($erro !== ''): ?>
-        <p style="color: red;"><?= htmlspecialchars($erro) ?></p>
-    <?php endif; ?>
+            <?php if ($erro !== ''): ?>
+                <div class="alerta alerta-erro"><p><?= htmlspecialchars($erro) ?></p></div>
+            <?php endif; ?>
 
-    <form method="post">
-        <input type="email" name="email" placeholder="seu e-mail"
-               value="<?= htmlspecialchars($email) ?>" required>
-        <input type="password" name="senha" placeholder="sua senha"
-               autocomplete="current-password" required>
-        <button type="submit">entrar</button>
-    </form>
+            <form method="post" class="formulario">
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="seu e-mail"
+                           value="<?= htmlspecialchars($email) ?>" required>
+                </div>
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" placeholder="sua senha"
+                           autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="botao-bloco">entrar</button>
+            </form>
 
-    <p>Ainda não tem conta? <a href="cadastro.php">Cadastre-se</a></p>
-</body>
-</html>
+            <p class="texto-centro texto-suave">Ainda não tem conta? <a href="cadastro.php">Cadastre-se</a></p>
+        </section>
+<?php require 'includes/footer.php'; ?>
