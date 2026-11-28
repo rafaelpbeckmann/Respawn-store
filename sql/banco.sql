@@ -86,3 +86,29 @@ CREATE TABLE itens_compra (
   FOREIGN KEY (produto_id) REFERENCES produtos(id)
     ON DELETE RESTRICT
 ) ENGINE=InnoDB;
+
+
+INSERT INTO categorias (id, nome) VALUES
+  (1, 'Smartphones'),
+  (2, 'Notebooks'),
+  (3, 'Fones de Ouvido'),
+  (4, 'Periféricos'),
+  (5, 'Games'),
+  (6, 'Acessórios');
+
+
+
+INSERT INTO produtos (categoria_id, nome, descricao, preco, estoque, imagem, ativo) VALUES
+  (1, 'Smartphone Nova X12 128 GB', 'Tela AMOLED de 6,5", câmera tripla de 50 MP e bateria de 5000 mAh.', 1899.90, 12, NULL, 1),
+  (1, 'Smartphone Lite S5 64 GB', 'Tela de 6,1", 4 GB de RAM e carregamento rápido de 18 W.', 999.00, 0, NULL, 1),
+  (2, 'Notebook Pro 15 Core i7 16 GB', 'SSD de 512 GB, tela Full HD de 15,6" e teclado retroiluminado.', 5499.00, 4, NULL, 1),
+  (2, 'Notebook Essencial 14 Ryzen 5 8 GB', 'SSD de 256 GB, tela de 14" e apenas 1,4 kg.', 3199.90, 7, NULL, 1),
+  (3, 'Fone Bluetooth Pulse ANC', 'Cancelamento de ruído ativo e até 30 horas de bateria.', 449.90, 20, NULL, 1),
+  (4, 'Teclado Mecânico RGB TKL', 'Switches azuis, layout ABNT2 e iluminação RGB por tecla.', 289.90, 15, NULL, 1),
+  (5, 'Controle Sem Fio Gamer Pad', 'Compatível com PC e consoles, com vibração e bateria recarregável.', 329.00, 9, NULL, 1),
+  (6, 'Carregador USB-C 65 W GaN', 'Duas portas USB-C e uma USB-A, compacto para viagem.', 199.90, 25, NULL, 1);
+
+
+
+INSERT INTO clientes (nome, email, senha, cpf, telefone, is_admin) VALUES
+  ('Administrador', 'admin@loja.com', '$2y$12$N9LvuHMn7VQZGyI./yOdkeTe.lj14wbEw35yzhxIdK8tPy9xTtNnG', '00000000000', NULL, 1);
